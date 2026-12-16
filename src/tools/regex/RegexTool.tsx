@@ -1,66 +1,71 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { SplitPanel } from "@/components/SplitPanel";
 import { Toolbar } from "@/components/Toolbar";
 import { cn } from "@/lib/utils";
+import { type RegexResult, runRegex } from "./regex";
+import type { RegexRequest } from "./regex.worker";
+
+/** A pattern still running after this long is assumed to backtrack catastrophically. */
+const TIMEOUT_MS = 1000;
 
 export function RegexTool() {
   const [pattern, setPattern] = useState("");
   const [flags, setFlags] = useState("g");
   const [testString, setTestString] = useState("");
+  const [result, setResult] = useState<RegexResult>(() => runRegex("", "g", ""));
+  const workerRef = useRef<Worker | null>(null);
+  const requestId = useRef(0);
 
-  const { matches, segments, error } = useMemo(() => {
-    if (!pattern)
-      return {
-        matches: [],
-        segments: [{ text: testString, isMatch: false }],
-        error: null,
-      };
-
-    try {
-      const activeFlags = flags.includes("g") ? flags : `${flags}g`;
-      const regex = new RegExp(pattern, activeFlags);
-      const allMatches = Array.from(testString.matchAll(regex));
-
-      const segs: { text: string; isMatch: boolean }[] = [];
-      let lastIndex = 0;
-
-      for (const match of allMatches) {
-        if (match.index === undefined) continue;
-
-        if (match.index > lastIndex) {
-          segs.push({
-            text: testString.slice(lastIndex, match.index),
-            isMatch: false,
-          });
-        }
-
-        segs.push({ text: match[0], isMatch: true });
-        lastIndex = match.index + match[0].length;
-
-        if (match[0].length === 0) {
-          if (lastIndex >= testString.length) break;
-        }
-      }
-
-      if (lastIndex < testString.length) {
-        segs.push({ text: testString.slice(lastIndex), isMatch: false });
-      }
-
-      return {
-        matches: allMatches.map((m) => m[0]),
-        segments: segs,
-        error: null,
-      };
-    } catch (e) {
-      return {
-        matches: [],
-        segments: [{ text: testString, isMatch: false }],
-        error: e instanceof Error ? e.message : "Invalid regular expression",
-      };
+  useEffect(() => {
+    if (!pattern) {
+      setResult(runRegex("", flags, testString));
+      return;
     }
+
+    if (!workerRef.current) {
+      workerRef.current = new Worker(new URL("./regex.worker.ts", import.meta.url));
+    }
+    const worker = workerRef.current;
+    const id = ++requestId.current;
+    let pending = true;
+
+    const onMessage = ({ data }: MessageEvent<{ id: number; result: RegexResult }>) => {
+      if (data.id !== id) return;
+      pending = false;
+      clearTimeout(timer);
+      setResult(data.result);
+    };
+    // Terminating is the only way to stop a regex that is still running.
+    const stop = () => {
+      worker.terminate();
+      if (workerRef.current === worker) workerRef.current = null;
+    };
+    const timer = setTimeout(() => {
+      pending = false;
+      stop();
+      setResult({
+        matches: [],
+        segments: [{ text: testString, isMatch: false }],
+        error: `Stopped after ${TIMEOUT_MS / 1000} s: the pattern probably backtracks catastrophically on this text (e.g. nested quantifiers like (a+)+).`,
+      });
+    }, TIMEOUT_MS);
+
+    worker.addEventListener("message", onMessage);
+    worker.postMessage({ id, pattern, flags, text: testString } satisfies RegexRequest);
+
+    return () => {
+      clearTimeout(timer);
+      worker.removeEventListener("message", onMessage);
+      // Input changed while this one was still running: drop it rather than queue behind it.
+      if (pending) stop();
+    };
   }, [pattern, flags, testString]);
+
+  useEffect(() => () => workerRef.current?.terminate(), []);
+
+  const { matches, segments, error } = result;
 
   const handleCopyMatches = () => {
     if (matches.length > 0) {
