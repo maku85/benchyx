@@ -9,18 +9,44 @@ import {
   FileType,
   Key,
   ShieldCheck,
+  ShieldX,
 } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { SplitPanel } from "@/components/SplitPanel";
 import { Toolbar } from "@/components/Toolbar";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { decodeJwt, formatDate } from "./jwt";
+import {
+  decodeJwt,
+  formatDate,
+  type SignatureCheck,
+  SUPPORTED_VERIFY_ALGS,
+  verifyHmacSignature,
+} from "./jwt";
 
 export function JwtTool() {
   const [input, setInput] = useState("");
 
   const decoded = useMemo(() => decodeJwt(input), [input]);
+  const [secret, setSecret] = useState("");
+  const [secretIsBase64, setSecretIsBase64] = useState(false);
+  const [check, setCheck] = useState<SignatureCheck | null>(null);
+  const alg = typeof decoded?.header?.alg === "string" ? decoded.header.alg : undefined;
+  const canVerify = alg !== undefined && SUPPORTED_VERIFY_ALGS.includes(alg);
+
+  useEffect(() => {
+    if (!canVerify || !secret) {
+      setCheck(null);
+      return;
+    }
+    let cancelled = false;
+    verifyHmacSignature(input, secret, secretIsBase64).then((result) => {
+      if (!cancelled) setCheck(result);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [input, secret, secretIsBase64, canVerify]);
 
   const handleCopy = (content: Record<string, unknown> | null | undefined) => {
     if (content) {
@@ -222,6 +248,54 @@ export function JwtTool() {
                     <div className="p-4 bg-muted/40 border border-border/50 rounded-xl font-mono text-[12px] break-all leading-relaxed text-emerald-400/60 transition-opacity">
                       {decoded.signature}
                     </div>
+
+                    {canVerify ? (
+                      <div className="p-4 bg-muted/20 border border-border/50 rounded-xl space-y-3">
+                        <label className="block space-y-1.5">
+                          <span className="text-[10px] uppercase font-bold tracking-widest text-muted-foreground">
+                            Verify with the {alg} secret
+                          </span>
+                          <input
+                            type="text"
+                            value={secret}
+                            onChange={(e) => setSecret(e.target.value)}
+                            placeholder="Shared secret (stays in your browser)"
+                            autoComplete="off"
+                            spellCheck={false}
+                            className="w-full px-3 py-2 bg-background border border-border/50 rounded-md font-mono text-xs focus:outline-none focus:border-border placeholder:text-muted-foreground/30"
+                          />
+                        </label>
+                        <label className="flex items-center gap-2 text-xs text-muted-foreground select-none">
+                          <input
+                            type="checkbox"
+                            checked={secretIsBase64}
+                            onChange={(e) => setSecretIsBase64(e.target.checked)}
+                          />
+                          Secret is Base64-encoded
+                        </label>
+                        {check && (
+                          <div
+                            role="status"
+                            className={cn(
+                              "flex items-center gap-2 text-xs font-semibold",
+                              check.status === "valid" ? "text-emerald-400" : "text-destructive",
+                            )}
+                          >
+                            {check.status === "valid" ? (
+                              <ShieldCheck className="w-4 h-4" />
+                            ) : (
+                              <ShieldX className="w-4 h-4" />
+                            )}
+                            {checkMessage(check)}
+                          </div>
+                        )}
+                      </div>
+                    ) : (
+                      <p className="text-xs text-muted-foreground">
+                        Signature verification supports {SUPPORTED_VERIFY_ALGS.join(", ")}
+                        {alg ? `; this token uses ${alg}` : ""}.
+                      </p>
+                    )}
                   </section>
                 </div>
               )}
@@ -231,4 +305,17 @@ export function JwtTool() {
       />
     </div>
   );
+}
+
+function checkMessage(check: SignatureCheck): string {
+  switch (check.status) {
+    case "valid":
+      return "Signature verified";
+    case "invalid":
+      return "Invalid signature: wrong secret, or the token was modified";
+    case "unsupported":
+      return `Unsupported algorithm ${check.alg}`;
+    case "error":
+      return check.message;
+  }
 }

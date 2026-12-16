@@ -14,24 +14,24 @@ A minimalist developer tools workspace — a web-based suite of utilities for co
 
 ## Privacy
 
-Every tool runs entirely in your browser. Nothing you paste is sent anywhere: the site makes no network requests with your data, has no analytics and stores nothing between visits. It is safe to decode a real JWT or hash a secret here.
+Every tool runs entirely in your browser. Nothing you paste is sent anywhere: the site makes no network requests with your data, has no analytics and stores nothing between visits. It is safe to decode a real JWT, verify it with its secret or hash a secret here.
 
 ## Tools
 
 Each tool has its own URL, so you can bookmark or share it.
 
-| Tool                                                     | Description                                                                                                       |
-| -------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| [**JSON**](https://maku85.github.io/benchyx/json/)       | Format (pretty-print) or minify JSON with live validation                                                         |
-| [**JWT**](https://maku85.github.io/benchyx/jwt/)         | Decode JWT tokens — header, payload, signature, issued-at, not-before and expiry dates, and expired status        |
-| [**Encode**](https://maku85.github.io/benchyx/encode/)   | Base64 and URL encode/decode                                                                                      |
-| [**Regex**](https://maku85.github.io/benchyx/regex/)     | Test regex patterns with live match highlighting and flags (g, i, m)                                              |
-| [**Time**](https://maku85.github.io/benchyx/time/)       | Convert Unix timestamps (seconds or milliseconds) and ISO 8601 strings, with relative time and a local/UTC toggle |
-| [**Diff**](https://maku85.github.io/benchyx/diff/)       | Side-by-side line diff, with swap, "Format JSON" for both sides and copy as unified diff                          |
-| [**UUID**](https://maku85.github.io/benchyx/uuid/)       | Generate v4 UUIDs in bulk, with uppercase/no-dashes formatting                                                    |
-| [**Hash**](https://maku85.github.io/benchyx/hash/)       | SHA-1, SHA-256, SHA-384 and SHA-512 digests via the Web Crypto API                                                |
-| [**Color**](https://maku85.github.io/benchyx/color/)     | Convert between HEX, RGB and HSL, with a native color picker and preview                                          |
-| [**Base**](https://maku85.github.io/benchyx/numberbase/) | Convert numbers between binary, octal, decimal and hexadecimal, with no size limit                                |
+| Tool                                                     | Description                                                                                                                                       |
+| -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [**JSON**](https://maku85.github.io/benchyx/json/)       | Format (pretty-print) or minify JSON with live validation                                                                                         |
+| [**JWT**](https://maku85.github.io/benchyx/jwt/)         | Decode JWT tokens — header, payload, issued-at, not-before and expiry dates, expired status — and verify HS256/384/512 signatures with the secret |
+| [**Encode**](https://maku85.github.io/benchyx/encode/)   | Base64 and URL encode/decode                                                                                                                      |
+| [**Regex**](https://maku85.github.io/benchyx/regex/)     | Test regex patterns with live match highlighting and flags (g, i, m)                                                                              |
+| [**Time**](https://maku85.github.io/benchyx/time/)       | Convert Unix timestamps (seconds or milliseconds) and ISO 8601 strings, with relative time and a local/UTC toggle                                 |
+| [**Diff**](https://maku85.github.io/benchyx/diff/)       | Side-by-side line diff, with swap, "Format JSON" for both sides and copy as unified diff                                                          |
+| [**UUID**](https://maku85.github.io/benchyx/uuid/)       | Generate v4 UUIDs in bulk, with uppercase/no-dashes formatting                                                                                    |
+| [**Hash**](https://maku85.github.io/benchyx/hash/)       | SHA-1, SHA-256, SHA-384 and SHA-512 digests via the Web Crypto API                                                                                |
+| [**Color**](https://maku85.github.io/benchyx/color/)     | Convert between HEX, RGB and HSL, with a native color picker and preview                                                                          |
+| [**Base**](https://maku85.github.io/benchyx/numberbase/) | Convert numbers between binary, octal, decimal and hexadecimal, with no size limit                                                                |
 
 ## Stack
 
