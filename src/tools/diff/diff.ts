@@ -5,8 +5,19 @@ export interface DiffLine {
   value: string | null;
 }
 
-/** Line diff via longest common subsequence; each row pairs the left and right side. */
-export function computeDiff(original: string, modified: string) {
+/**
+ * The LCS table has (lines of original + 1) x (lines of modified + 1) cells of 4 bytes:
+ * 10M cells is about 40 MB, e.g. two files of ~3,000 lines each.
+ */
+export const MAX_DIFF_CELLS = 10_000_000;
+
+export type DiffRow = { left: DiffLine; right: DiffLine };
+
+/**
+ * Line diff via longest common subsequence; each row pairs the left and right side.
+ * Returns null when the inputs are too large to diff without exhausting memory.
+ */
+export function computeDiff(original: string, modified: string): DiffRow[] | null {
   if (!original && !modified) return [];
 
   // "".split("\n") is [""]: an empty side would show a phantom empty line
@@ -16,7 +27,8 @@ export function computeDiff(original: string, modified: string) {
 
   const m = oldLines.length;
   const n = newLines.length;
-  const dp: number[][] = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+  if ((m + 1) * (n + 1) > MAX_DIFF_CELLS) return null;
+  const dp = Array.from({ length: m + 1 }, () => new Uint32Array(n + 1));
 
   for (let i = 1; i <= m; i++) {
     for (let j = 1; j <= n; j++) {
@@ -28,7 +40,7 @@ export function computeDiff(original: string, modified: string) {
     }
   }
 
-  const result: { left: DiffLine; right: DiffLine }[] = [];
+  const result: DiffRow[] = [];
   let i = m,
     j = n;
   while (i > 0 || j > 0) {

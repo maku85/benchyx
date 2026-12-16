@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { computeDiff } from "./diff";
+import { computeDiff, MAX_DIFF_CELLS } from "./diff";
 
 const shape = (a: string, b: string) =>
-  computeDiff(a, b).map(({ left, right }) =>
+  (computeDiff(a, b) ?? []).map(({ left, right }) =>
     left.type === "unchanged"
       ? `  ${left.value}`
       : left.type === "removed"
@@ -30,7 +30,19 @@ describe("computeDiff", () => {
   });
 
   it("keeps a null placeholder on the opposite side for alignment", () => {
-    const [row] = computeDiff("a", "");
+    const [row] = computeDiff("a", "") ?? [];
     expect(row.right.value).toBeNull();
+  });
+});
+
+describe("computeDiff limits", () => {
+  it("returns null instead of allocating a table above MAX_DIFF_CELLS", () => {
+    const side = Array.from({ length: Math.ceil(Math.sqrt(MAX_DIFF_CELLS)) + 1 }, (_, i) => `${i}`);
+    expect(computeDiff(side.join("\n"), side.join("\n"))).toBeNull();
+  });
+
+  it("still diffs inputs just under the limit", () => {
+    const side = Array.from({ length: 1000 }, (_, i) => `${i}`);
+    expect(computeDiff(side.join("\n"), side.join("\n"))).toHaveLength(1000);
   });
 });

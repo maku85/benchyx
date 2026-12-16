@@ -171,7 +171,7 @@ function OutputItem({
       <button
         type="button"
         onClick={onCopy}
-        className="absolute right-2 bottom-2.5 p-1.5 rounded-md bg-background border border-border/50 text-muted-foreground opacity-0 group-hover:opacity-100 transition-all hover:text-foreground hover:border-border shadow-sm"
+        className="absolute right-2 bottom-2.5 p-1.5 rounded-md bg-background border border-border/50 text-muted-foreground opacity-0 group-hover:opacity-100 focus-visible:opacity-100 pointer-coarse:opacity-100 transition-all hover:text-foreground hover:border-border shadow-sm"
         title="Copy"
       >
         <Copy className="w-3.5 h-3.5" />
