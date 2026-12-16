@@ -35,9 +35,9 @@ export const TOOLS: ToolInfo[] = [
     id: "jwt",
     name: "JWT",
     icon: Key,
-    title: "JWT Decoder",
+    title: "JWT Decoder & Verifier",
     description:
-      "Decode JSON Web Tokens: header, payload, signature, issued-at, not-before and expiry dates. Runs entirely in your browser.",
+      "Decode JSON Web Tokens (header, payload, issued-at, not-before and expiry dates) and verify HS256, HS384 and HS512 signatures. Runs entirely in your browser: the token and secret are never sent anywhere.",
   },
   {
     id: "encode",
