@@ -14,6 +14,7 @@ import {
   Terminal,
   X,
 } from "lucide-react";
+import { useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -38,6 +39,15 @@ const tools = [
 ];
 
 export function Sidebar({ activeTool, onToolSelect, isOpen, onClose }: SidebarProps) {
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose?.();
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [isOpen, onClose]);
+
   return (
     <>
       {/* Mobile Overlay */}
@@ -67,12 +77,18 @@ export function Sidebar({ activeTool, onToolSelect, isOpen, onClose }: SidebarPr
               Benchyx
             </span>
           </div>
-          <Button variant="ghost" size="icon" className="md:hidden" onClick={onClose}>
+          <Button
+            variant="ghost"
+            size="icon"
+            className="md:hidden"
+            onClick={onClose}
+            aria-label="Close menu"
+          >
             <X className="w-5 h-5" />
           </Button>
         </div>
 
-        <nav className="flex-1 p-4 space-y-1">
+        <nav aria-label="Tools" className="flex-1 p-4 space-y-1">
           {tools.map((tool) => {
             const Icon = tool.icon;
             const isActive = activeTool === tool.id;
@@ -82,6 +98,7 @@ export function Sidebar({ activeTool, onToolSelect, isOpen, onClose }: SidebarPr
                 type="button"
                 key={tool.id}
                 onClick={() => onToolSelect(tool.id)}
+                aria-current={isActive ? "page" : undefined}
                 className={cn(
                   "w-full flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium transition-colors text-left",
                   isActive

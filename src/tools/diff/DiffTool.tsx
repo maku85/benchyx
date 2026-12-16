@@ -6,12 +6,14 @@ import { SplitPanel } from "@/components/SplitPanel";
 import { Toolbar } from "@/components/Toolbar";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { computeDiff } from "./diff";
+import { computeDiff, MAX_DIFF_CELLS } from "./diff";
 
 export function DiffTool() {
   const [original, setOriginal] = useState("");
   const [modified, setModified] = useState("");
-  const diffResult = useMemo(() => computeDiff(original, modified), [original, modified]);
+  const diff = useMemo(() => computeDiff(original, modified), [original, modified]);
+  const tooLarge = diff === null;
+  const diffResult = diff ?? [];
 
   const handleCopy = () => {
     const unifiedDiff = diffResult
@@ -79,6 +81,7 @@ export function DiffTool() {
             onClick={handleSwap}
             className="h-8 w-8 p-0 text-muted-foreground hover:text-foreground"
             title="Swap Inputs"
+            aria-label="Swap inputs"
           >
             <ArrowLeftRight className="w-3.5 h-3.5" />
           </Button>
@@ -125,6 +128,15 @@ export function DiffTool() {
           <div className="px-4 py-1.5 text-[10px] uppercase font-bold tracking-widest text-muted-foreground/60 border-b border-border/50 bg-muted/5">
             Visual Diff
           </div>
+          {tooLarge && (
+            <div
+              role="alert"
+              className="px-4 py-3 text-xs text-amber-400 border-b border-border/50"
+            >
+              The texts are too large to compare here (line count of original × modified above{" "}
+              {MAX_DIFF_CELLS.toLocaleString("en-US")}). Compare smaller sections.
+            </div>
+          )}
           <div className="flex-1 overflow-auto font-mono text-xs leading-relaxed">
             <div className="flex min-w-full">
               {/* Left Side (Removals) */}

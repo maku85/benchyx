@@ -1,5 +1,7 @@
 "use client";
 
+import type { ComponentType } from "react";
+import { cn } from "@/lib/utils";
 import { ColorTool } from "@/tools/color/ColorTool";
 import { DiffTool } from "@/tools/diff/DiffTool";
 import { EncodeTool } from "@/tools/encode/EncodeTool";
@@ -11,45 +13,35 @@ import { RegexTool } from "@/tools/regex/RegexTool";
 import { TimeTool } from "@/tools/time/TimeTool";
 import { UuidTool } from "@/tools/uuid/UuidTool";
 
+const TOOLS: Record<string, ComponentType> = {
+  json: JsonTool,
+  jwt: JwtTool,
+  encode: EncodeTool,
+  time: TimeTool,
+  diff: DiffTool,
+  regex: RegexTool,
+  uuid: UuidTool,
+  hash: HashTool,
+  color: ColorTool,
+  numberbase: NumberBaseTool,
+};
+
 interface WorkspaceProps {
   activeTool: string;
 }
 
 export function Workspace({ activeTool }: WorkspaceProps) {
-  const renderTool = () => {
-    switch (activeTool) {
-      case "json":
-        return <JsonTool />;
-      case "jwt":
-        return <JwtTool />;
-      case "encode":
-        return <EncodeTool />;
-      case "time":
-        return <TimeTool />;
-      case "diff":
-        return <DiffTool />;
-      case "regex":
-        return <RegexTool />;
-      case "uuid":
-        return <UuidTool />;
-      case "hash":
-        return <HashTool />;
-      case "color":
-        return <ColorTool />;
-      case "numberbase":
-        return <NumberBaseTool />;
-      default:
-        return (
-          <div className="flex items-center justify-center h-full text-muted-foreground font-mono text-sm">
-            Select a tool from the sidebar to begin.
-          </div>
-        );
-    }
-  };
-
   return (
     <main className="flex-1 flex flex-col h-full bg-background overflow-hidden">
-      {renderTool()}
+      {/* Every tool stays mounted, so its input survives switching to another tool and back. */}
+      {Object.entries(TOOLS).map(([id, Tool]) => (
+        <div
+          key={id}
+          className={cn("flex-1 min-h-0 flex-col", id === activeTool ? "flex" : "hidden")}
+        >
+          <Tool />
+        </div>
+      ))}
     </main>
   );
 }
