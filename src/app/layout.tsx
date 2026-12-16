@@ -18,8 +18,7 @@ const geistMono = Geist_Mono({
 const basePath = process.env.BASE_PATH ?? "";
 const siteUrl = `https://maku85.github.io${basePath}`;
 
-const title =
-  "Benchyx — Free Online Developer Tools (JSON, JWT, Regex, Diff, Base64)";
+const title = "Benchyx — Free Online Developer Tools (JSON, JWT, Regex, Diff, Base64)";
 const description =
   "Benchyx is a free, open-source workspace of developer utilities: JSON formatter/validator, JWT decoder, Base64 & URL encoder, regex tester, Unix timestamp converter, and text diff — all in one fast, minimalist tool.";
 

@@ -37,12 +37,7 @@ const tools = [
   { id: "numberbase", name: "Base", icon: Calculator },
 ];
 
-export function Sidebar({
-  activeTool,
-  onToolSelect,
-  isOpen,
-  onClose,
-}: SidebarProps) {
+export function Sidebar({ activeTool, onToolSelect, isOpen, onClose }: SidebarProps) {
   return (
     <>
       {/* Mobile Overlay */}
@@ -72,12 +67,7 @@ export function Sidebar({
               Benchyx
             </span>
           </div>
-          <Button
-            variant="ghost"
-            size="icon"
-            className="md:hidden"
-            onClick={onClose}
-          >
+          <Button variant="ghost" size="icon" className="md:hidden" onClick={onClose}>
             <X className="w-5 h-5" />
           </Button>
         </div>

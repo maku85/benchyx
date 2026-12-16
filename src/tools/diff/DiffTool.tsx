@@ -25,9 +25,7 @@ export function DiffTool() {
 
     const m = oldLines.length;
     const n = newLines.length;
-    const dp: number[][] = Array.from({ length: m + 1 }, () =>
-      new Array(n + 1).fill(0),
-    );
+    const dp: number[][] = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
 
     for (let i = 1; i <= m; i++) {
       for (let j = 1; j <= n; j++) {
@@ -188,11 +186,9 @@ export function DiffTool() {
                     key={`left-${idx}`}
                     className={cn(
                       "px-4 py-0.5 whitespace-pre min-h-[1.25rem]",
-                      line.left.type === "removed" &&
-                        "bg-red-500/10 text-red-400 font-medium",
+                      line.left.type === "removed" && "bg-red-500/10 text-red-400 font-medium",
                       line.left.type === "added" && "bg-transparent opacity-50",
-                      line.left.type === "unchanged" &&
-                        "text-muted-foreground/70",
+                      line.left.type === "unchanged" && "text-muted-foreground/70",
                     )}
                   >
                     <span className="inline-block w-4 mr-2 select-none opacity-30">
@@ -214,12 +210,9 @@ export function DiffTool() {
                     key={`right-${idx}`}
                     className={cn(
                       "px-4 py-0.5 whitespace-pre min-h-[1.25rem]",
-                      line.right.type === "added" &&
-                        "bg-green-500/10 text-green-400 font-medium",
-                      line.right.type === "removed" &&
-                        "bg-transparent opacity-50",
-                      line.right.type === "unchanged" &&
-                        "text-muted-foreground/70",
+                      line.right.type === "added" && "bg-green-500/10 text-green-400 font-medium",
+                      line.right.type === "removed" && "bg-transparent opacity-50",
+                      line.right.type === "unchanged" && "text-muted-foreground/70",
                     )}
                   >
                     <span className="inline-block w-4 mr-2 select-none opacity-30">

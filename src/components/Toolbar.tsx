@@ -37,11 +37,7 @@ export function Toolbar({
           </Button>
         )}
 
-        {children && (
-          <div className="flex items-center gap-1 sm:gap-2 shrink-0">
-            {children}
-          </div>
-        )}
+        {children && <div className="flex items-center gap-1 sm:gap-2 shrink-0">{children}</div>}
 
         <div className="h-4 w-[1px] bg-border mx-1 shrink-0" />
 

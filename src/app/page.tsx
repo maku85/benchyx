@@ -14,12 +14,7 @@ export default function Home() {
     <div className="flex flex-col md:flex-row h-full min-h-full overflow-hidden relative">
       {/* Mobile Header */}
       <header className="flex md:hidden items-center px-4 h-14 border-b border-border bg-background z-20">
-        <Button
-          variant="ghost"
-          size="icon"
-          onClick={() => setIsSidebarOpen(true)}
-          className="mr-2"
-        >
+        <Button variant="ghost" size="icon" onClick={() => setIsSidebarOpen(true)} className="mr-2">
           <Menu className="w-5 h-5" />
         </Button>
         <span className="font-bold text-lg tracking-tight">Benchyx</span>

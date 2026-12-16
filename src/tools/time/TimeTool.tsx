@@ -135,9 +135,7 @@ export function TimeTool() {
             <div className="flex-1 p-4 space-y-6 overflow-auto">
               {error ? (
                 <div className="text-destructive/80 bg-destructive/10 p-4 rounded border border-destructive/20 animate-in fade-in duration-200">
-                  <div className="font-bold text-[10px] uppercase mb-1">
-                    Error
-                  </div>
+                  <div className="font-bold text-[10px] uppercase mb-1">Error</div>
                   Invalid date format. Please check your input.
                 </div>
               ) : date ? (
@@ -196,9 +194,7 @@ export function TimeTool() {
               ) : (
                 <div className="flex flex-col items-center justify-center h-full text-muted-foreground/20 space-y-4 select-none">
                   <Globe className="w-12 h-12 stroke-[1px]" />
-                  <p className="italic text-sm">
-                    Enter a date to see conversions...
-                  </p>
+                  <p className="italic text-sm">Enter a date to see conversions...</p>
                 </div>
               )}
             </div>
@@ -223,9 +219,7 @@ function OutputItem({
       <span className="text-[9px] uppercase font-semibold text-muted-foreground/60 mb-1 leading-none">
         {label}
       </span>
-      <div className="font-mono text-sm text-foreground break-all pr-8 select-all">
-        {value}
-      </div>
+      <div className="font-mono text-sm text-foreground break-all pr-8 select-all">{value}</div>
       <button
         type="button"
         onClick={onCopy}

@@ -14,18 +14,18 @@ A minimalist developer tools workspace — a web-based suite of utilities for co
 
 ## Tools
 
-| Tool | Description |
-|------|-------------|
-| **JSON** | Format (pretty-print) or minify JSON with live validation |
-| **JWT** | Decode JWT tokens — header, payload, signature, expiry info |
-| **Encode** | Base64 and URL encode/decode |
-| **Regex** | Test regex patterns with live match highlighting and flags (g, i, m) |
-| **Time** | Convert Unix timestamps and ISO 8601 strings, with local/UTC toggle |
-| **Diff** | Side-by-side text diff using LCS algorithm, with unified copy |
-| **UUID** | Generate v4 UUIDs in bulk, with uppercase/no-dashes formatting |
-| **Hash** | SHA-1, SHA-256, SHA-384 and SHA-512 digests via the Web Crypto API |
-| **Color** | Convert between HEX, RGB and HSL, with a native color picker and preview |
-| **Base** | Convert numbers between binary, octal, decimal and hexadecimal |
+| Tool       | Description                                                              |
+| ---------- | ------------------------------------------------------------------------ |
+| **JSON**   | Format (pretty-print) or minify JSON with live validation                |
+| **JWT**    | Decode JWT tokens — header, payload, signature, expiry info              |
+| **Encode** | Base64 and URL encode/decode                                             |
+| **Regex**  | Test regex patterns with live match highlighting and flags (g, i, m)     |
+| **Time**   | Convert Unix timestamps and ISO 8601 strings, with local/UTC toggle      |
+| **Diff**   | Side-by-side text diff using LCS algorithm, with unified copy            |
+| **UUID**   | Generate v4 UUIDs in bulk, with uppercase/no-dashes formatting           |
+| **Hash**   | SHA-1, SHA-256, SHA-384 and SHA-512 digests via the Web Crypto API       |
+| **Color**  | Convert between HEX, RGB and HSL, with a native color picker and preview |
+| **Base**   | Convert numbers between binary, octal, decimal and hexadecimal           |
 
 ## Stack
 

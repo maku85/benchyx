@@ -79,9 +79,7 @@ export function RegexTool() {
   };
 
   const toggleFlag = (flag: string) => {
-    setFlags((prev) =>
-      prev.includes(flag) ? prev.replace(flag, "") : prev + flag,
-    );
+    setFlags((prev) => (prev.includes(flag) ? prev.replace(flag, "") : prev + flag));
   };
 
   return (
@@ -92,11 +90,7 @@ export function RegexTool() {
         onAction={handleReset}
         actionLabel="Reset"
         status={
-          error
-            ? "Invalid Regex"
-            : matches.length > 0
-              ? `${matches.length} matches`
-              : "Ready"
+          error ? "Invalid Regex" : matches.length > 0 ? `${matches.length} matches` : "Ready"
         }
       >
         <div className="flex items-center gap-1.5 ml-2">
@@ -112,9 +106,7 @@ export function RegexTool() {
                     ? "bg-background text-foreground shadow-sm ring-1 ring-border/20"
                     : "text-muted-foreground hover:text-foreground hover:bg-background/20",
                 )}
-                title={
-                  f === "g" ? "Global" : f === "i" ? "Ignore case" : "Multiline"
-                }
+                title={f === "g" ? "Global" : f === "i" ? "Ignore case" : "Multiline"}
               >
                 {f}
               </button>
@@ -131,9 +123,7 @@ export function RegexTool() {
                 Regex Pattern
               </div>
               <div className="flex items-center px-4 py-3 gap-2 bg-background">
-                <span className="text-muted-foreground font-mono text-lg">
-                  /
-                </span>
+                <span className="text-muted-foreground font-mono text-lg">/</span>
                 <input
                   type="text"
                   className="flex-1 bg-transparent border-0 focus:outline-none font-mono text-sm py-1 placeholder:text-muted-foreground/20"
@@ -142,9 +132,7 @@ export function RegexTool() {
                   onChange={(e) => setPattern(e.target.value)}
                   spellCheck={false}
                 />
-                <span className="text-muted-foreground font-mono text-lg">
-                  /
-                </span>
+                <span className="text-muted-foreground font-mono text-lg">/</span>
                 <span className="text-primary font-mono text-sm font-bold min-w-[24px]">
                   {flags}
                 </span>
@@ -173,9 +161,7 @@ export function RegexTool() {
             <div className="flex-1 relative overflow-auto font-mono text-sm leading-relaxed p-4 whitespace-pre-wrap break-all">
               {error ? (
                 <div className="text-destructive/80 bg-destructive/10 p-3 rounded border border-destructive/20 animate-in fade-in duration-200">
-                  <div className="font-bold text-[10px] uppercase mb-1">
-                    Invalid Regex
-                  </div>
+                  <div className="font-bold text-[10px] uppercase mb-1">Invalid Regex</div>
                   {error}
                 </div>
               ) : pattern ? (

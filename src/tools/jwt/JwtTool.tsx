@@ -94,8 +94,7 @@ export function JwtTool() {
       const signature = parts[2];
 
       const now = Math.floor(Date.now() / 1000);
-      const isExpired =
-        typeof payload.exp === "number" ? payload.exp < now : false;
+      const isExpired = typeof payload.exp === "number" ? payload.exp < now : false;
 
       return {
         header,
@@ -116,10 +115,7 @@ export function JwtTool() {
 
   const handleCopy = (content: Record<string, unknown> | null | undefined) => {
     if (content) {
-      const text =
-        typeof content === "string"
-          ? content
-          : JSON.stringify(content, null, 2);
+      const text = typeof content === "string" ? content : JSON.stringify(content, null, 2);
       navigator.clipboard.writeText(text);
     }
   };
@@ -193,9 +189,7 @@ export function JwtTool() {
                   <div className="p-4 rounded-full border-2 border-dashed border-muted-foreground/10">
                     <Key className="w-12 h-12" />
                   </div>
-                  <p className="italic text-sm">
-                    Decoded token parts will appear here...
-                  </p>
+                  <p className="italic text-sm">Decoded token parts will appear here...</p>
                 </div>
               )}
 
@@ -206,9 +200,7 @@ export function JwtTool() {
                   </div>
                   <div>
                     <div className="font-bold text-sm">Invalid Token</div>
-                    <div className="text-xs opacity-70 mt-0.5">
-                      {decoded.error}
-                    </div>
+                    <div className="text-xs opacity-70 mt-0.5">{decoded.error}</div>
                   </div>
                 </div>
               )}
@@ -249,9 +241,7 @@ export function JwtTool() {
                         label: "Expiration",
                         val: decoded.payload?.exp,
                         icon: Clock,
-                        color: decoded.isExpired
-                          ? "text-amber-500"
-                          : "text-emerald-400",
+                        color: decoded.isExpired ? "text-amber-500" : "text-emerald-400",
                       },
                     ].map((item, idx) => (
                       <div
@@ -274,9 +264,7 @@ export function JwtTool() {
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2 text-xs font-bold text-rose-400">
                         <FileType className="w-3.5 h-3.5" />
-                        <span className="uppercase tracking-widest text-[10px]">
-                          Header
-                        </span>
+                        <span className="uppercase tracking-widest text-[10px]">Header</span>
                       </div>
                       <span className="text-[10px] text-muted-foreground/50 font-mono">
                         Algorithm & Token Type
@@ -296,9 +284,7 @@ export function JwtTool() {
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2 text-xs font-bold text-indigo-400">
                         <Database className="w-3.5 h-3.5" />
-                        <span className="uppercase tracking-widest text-[10px]">
-                          Payload
-                        </span>
+                        <span className="uppercase tracking-widest text-[10px]">Payload</span>
                       </div>
                       <span className="text-[10px] text-muted-foreground/50 font-mono">
                         Data & Claims
@@ -318,9 +304,7 @@ export function JwtTool() {
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2 text-xs font-bold text-emerald-400">
                         <Key className="w-3.5 h-3.5" />
-                        <span className="uppercase tracking-widest text-[10px]">
-                          Signature
-                        </span>
+                        <span className="uppercase tracking-widest text-[10px]">Signature</span>
                       </div>
                       <span className="text-[10px] text-muted-foreground/50 font-mono">
                         Verification Hash
