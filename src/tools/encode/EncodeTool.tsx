@@ -21,17 +21,13 @@ export function EncodeTool() {
       switch (mode) {
         case "base64-encode": {
           const bytes = new TextEncoder().encode(input);
-          const binString = Array.from(bytes, (byte) =>
-            String.fromCharCode(byte),
-          ).join("");
+          const binString = Array.from(bytes, (byte) => String.fromCharCode(byte)).join("");
           result = btoa(binString);
           break;
         }
         case "base64-decode": {
           const decodedBin = atob(input.trim());
-          const decodedBytes = Uint8Array.from(decodedBin, (char) =>
-            char.charCodeAt(0),
-          );
+          const decodedBytes = Uint8Array.from(decodedBin, (char) => char.charCodeAt(0));
           result = new TextDecoder().decode(decodedBytes);
           break;
         }
@@ -150,9 +146,7 @@ export function EncodeTool() {
             <div className="flex-1 relative overflow-auto font-mono text-sm leading-relaxed p-4">
               {error ? (
                 <div className="text-destructive/80 bg-destructive/10 p-3 rounded border border-destructive/20 animate-in fade-in duration-200">
-                  <div className="font-bold text-[10px] uppercase mb-1">
-                    Error
-                  </div>
+                  <div className="font-bold text-[10px] uppercase mb-1">Error</div>
                   {error}
                 </div>
               ) : output ? (

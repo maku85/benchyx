@@ -96,13 +96,7 @@ export function UuidTool() {
                   value={count}
                   onChange={(e) =>
                     setCount(
-                      Math.min(
-                        MAX_COUNT,
-                        Math.max(
-                          MIN_COUNT,
-                          Number(e.target.value) || MIN_COUNT,
-                        ),
-                      ),
+                      Math.min(MAX_COUNT, Math.max(MIN_COUNT, Number(e.target.value) || MIN_COUNT)),
                     )
                   }
                   className="w-24 text-center px-3 py-2 bg-muted/30 border border-border/50 rounded-md font-mono text-lg focus:outline-none focus:ring-1 focus:ring-border"
@@ -136,9 +130,7 @@ export function UuidTool() {
               ) : (
                 <div className="flex flex-col items-center justify-center h-full text-muted-foreground/20 space-y-4 select-none">
                   <Dices className="w-12 h-12 stroke-[1px]" />
-                  <p className="italic text-sm">
-                    Click "Generate UUIDs" to begin...
-                  </p>
+                  <p className="italic text-sm">Click "Generate UUIDs" to begin...</p>
                 </div>
               )}
             </div>
@@ -163,9 +155,7 @@ function OutputItem({
       <span className="text-[9px] uppercase font-semibold text-muted-foreground/60 mb-1 leading-none">
         {label}
       </span>
-      <div className="font-mono text-sm text-foreground break-all pr-8 select-all">
-        {value}
-      </div>
+      <div className="font-mono text-sm text-foreground break-all pr-8 select-all">{value}</div>
       <button
         type="button"
         onClick={onCopy}

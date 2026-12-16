@@ -15,111 +15,16 @@ import { SplitPanel } from "@/components/SplitPanel";
 import { Toolbar } from "@/components/Toolbar";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-
-interface JwtPayload {
-  iat?: number;
-  nbf?: number;
-  exp?: number;
-  [key: string]: unknown;
-}
-
-interface DecodedJwt {
-  header: Record<string, unknown> | null;
-  payload: JwtPayload | null;
-  signature: string;
-  isExpired: boolean;
-  error?: string;
-}
-
-/**
- * Decodes a Base64Url encoded string to a UTF-8 string.
- */
-function base64UrlDecode(str: string): string {
-  try {
-    // Replace URL-safe characters and add padding
-    let base64 = str.replace(/-/g, "+").replace(/_/g, "/");
-    while (base64.length % 4) {
-      base64 += "=";
-    }
-
-    // Decode base64 and handle UTF-8 characters
-    const binary = atob(base64);
-    const bytes = new Uint8Array(binary.length);
-    for (let i = 0; i < binary.length; i++) {
-      bytes[i] = binary.charCodeAt(i);
-    }
-
-    return new TextDecoder().decode(bytes);
-  } catch {
-    throw new Error("Invalid token encoding");
-  }
-}
-
-/**
- * Formats a Unix timestamp into a human-readable date string.
- */
-function formatDate(timestamp: number | undefined): string {
-  if (timestamp === undefined) return "N/A";
-  try {
-    return new Date(timestamp * 1000).toLocaleString(undefined, {
-      dateStyle: "medium",
-      timeStyle: "medium",
-    });
-  } catch {
-    return "Invalid Date";
-  }
-}
+import { decodeJwt, formatDate } from "./jwt";
 
 export function JwtTool() {
   const [input, setInput] = useState("");
 
-  const decoded = useMemo<DecodedJwt | null>(() => {
-    const trimmedInput = input.trim();
-    if (!trimmedInput) return null;
-
-    const parts = trimmedInput.split(".");
-    if (parts.length !== 3) {
-      return {
-        header: null,
-        payload: null,
-        signature: "",
-        isExpired: false,
-        error: "Invalid JWT format",
-      };
-    }
-
-    try {
-      const header = JSON.parse(base64UrlDecode(parts[0]));
-      const payload = JSON.parse(base64UrlDecode(parts[1]));
-      const signature = parts[2];
-
-      const now = Math.floor(Date.now() / 1000);
-      const isExpired =
-        typeof payload.exp === "number" ? payload.exp < now : false;
-
-      return {
-        header,
-        payload,
-        signature,
-        isExpired,
-      };
-    } catch (e) {
-      return {
-        header: null,
-        payload: null,
-        signature: "",
-        isExpired: false,
-        error: e instanceof Error ? e.message : "Invalid token encoding",
-      };
-    }
-  }, [input]);
+  const decoded = useMemo(() => decodeJwt(input), [input]);
 
   const handleCopy = (content: Record<string, unknown> | null | undefined) => {
     if (content) {
-      const text =
-        typeof content === "string"
-          ? content
-          : JSON.stringify(content, null, 2);
+      const text = typeof content === "string" ? content : JSON.stringify(content, null, 2);
       navigator.clipboard.writeText(text);
     }
   };
@@ -193,9 +98,7 @@ export function JwtTool() {
                   <div className="p-4 rounded-full border-2 border-dashed border-muted-foreground/10">
                     <Key className="w-12 h-12" />
                   </div>
-                  <p className="italic text-sm">
-                    Decoded token parts will appear here...
-                  </p>
+                  <p className="italic text-sm">Decoded token parts will appear here...</p>
                 </div>
               )}
 
@@ -206,9 +109,7 @@ export function JwtTool() {
                   </div>
                   <div>
                     <div className="font-bold text-sm">Invalid Token</div>
-                    <div className="text-xs opacity-70 mt-0.5">
-                      {decoded.error}
-                    </div>
+                    <div className="text-xs opacity-70 mt-0.5">{decoded.error}</div>
                   </div>
                 </div>
               )}
@@ -249,9 +150,7 @@ export function JwtTool() {
                         label: "Expiration",
                         val: decoded.payload?.exp,
                         icon: Clock,
-                        color: decoded.isExpired
-                          ? "text-amber-500"
-                          : "text-emerald-400",
+                        color: decoded.isExpired ? "text-amber-500" : "text-emerald-400",
                       },
                     ].map((item, idx) => (
                       <div
@@ -274,9 +173,7 @@ export function JwtTool() {
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2 text-xs font-bold text-rose-400">
                         <FileType className="w-3.5 h-3.5" />
-                        <span className="uppercase tracking-widest text-[10px]">
-                          Header
-                        </span>
+                        <span className="uppercase tracking-widest text-[10px]">Header</span>
                       </div>
                       <span className="text-[10px] text-muted-foreground/50 font-mono">
                         Algorithm & Token Type
@@ -296,9 +193,7 @@ export function JwtTool() {
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2 text-xs font-bold text-indigo-400">
                         <Database className="w-3.5 h-3.5" />
-                        <span className="uppercase tracking-widest text-[10px]">
-                          Payload
-                        </span>
+                        <span className="uppercase tracking-widest text-[10px]">Payload</span>
                       </div>
                       <span className="text-[10px] text-muted-foreground/50 font-mono">
                         Data & Claims
@@ -318,9 +213,7 @@ export function JwtTool() {
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2 text-xs font-bold text-emerald-400">
                         <Key className="w-3.5 h-3.5" />
-                        <span className="uppercase tracking-widest text-[10px]">
-                          Signature
-                        </span>
+                        <span className="uppercase tracking-widest text-[10px]">Signature</span>
                       </div>
                       <span className="text-[10px] text-muted-foreground/50 font-mono">
                         Verification Hash

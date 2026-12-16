@@ -6,66 +6,12 @@ import { SplitPanel } from "@/components/SplitPanel";
 import { Toolbar } from "@/components/Toolbar";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-
-type DiffType = "added" | "removed" | "unchanged";
-
-interface DiffLine {
-  type: DiffType;
-  value: string | null;
-}
+import { computeDiff } from "./diff";
 
 export function DiffTool() {
   const [original, setOriginal] = useState("");
   const [modified, setModified] = useState("");
-  const diffResult = useMemo(() => {
-    if (!original && !modified) return [];
-
-    const oldLines = original.split("\n");
-    const newLines = modified.split("\n");
-
-    const m = oldLines.length;
-    const n = newLines.length;
-    const dp: number[][] = Array.from({ length: m + 1 }, () =>
-      new Array(n + 1).fill(0),
-    );
-
-    for (let i = 1; i <= m; i++) {
-      for (let j = 1; j <= n; j++) {
-        if (oldLines[i - 1] === newLines[j - 1]) {
-          dp[i][j] = dp[i - 1][j - 1] + 1;
-        } else {
-          dp[i][j] = Math.max(dp[i - 1][j], dp[i][j - 1]);
-        }
-      }
-    }
-
-    const result: { left: DiffLine; right: DiffLine }[] = [];
-    let i = m,
-      j = n;
-    while (i > 0 || j > 0) {
-      if (i > 0 && j > 0 && oldLines[i - 1] === newLines[j - 1]) {
-        result.unshift({
-          left: { type: "unchanged", value: oldLines[i - 1] },
-          right: { type: "unchanged", value: newLines[j - 1] },
-        });
-        i--;
-        j--;
-      } else if (j > 0 && (i === 0 || dp[i][j - 1] >= dp[i - 1][j])) {
-        result.unshift({
-          left: { type: "added", value: null }, // Placeholder for alignment
-          right: { type: "added", value: newLines[j - 1] },
-        });
-        j--;
-      } else {
-        result.unshift({
-          left: { type: "removed", value: oldLines[i - 1] },
-          right: { type: "removed", value: null }, // Placeholder for alignment
-        });
-        i--;
-      }
-    }
-    return result;
-  }, [original, modified]);
+  const diffResult = useMemo(() => computeDiff(original, modified), [original, modified]);
 
   const handleCopy = () => {
     const unifiedDiff = diffResult
@@ -188,11 +134,9 @@ export function DiffTool() {
                     key={`left-${idx}`}
                     className={cn(
                       "px-4 py-0.5 whitespace-pre min-h-[1.25rem]",
-                      line.left.type === "removed" &&
-                        "bg-red-500/10 text-red-400 font-medium",
+                      line.left.type === "removed" && "bg-red-500/10 text-red-400 font-medium",
                       line.left.type === "added" && "bg-transparent opacity-50",
-                      line.left.type === "unchanged" &&
-                        "text-muted-foreground/70",
+                      line.left.type === "unchanged" && "text-muted-foreground/70",
                     )}
                   >
                     <span className="inline-block w-4 mr-2 select-none opacity-30">
@@ -214,12 +158,9 @@ export function DiffTool() {
                     key={`right-${idx}`}
                     className={cn(
                       "px-4 py-0.5 whitespace-pre min-h-[1.25rem]",
-                      line.right.type === "added" &&
-                        "bg-green-500/10 text-green-400 font-medium",
-                      line.right.type === "removed" &&
-                        "bg-transparent opacity-50",
-                      line.right.type === "unchanged" &&
-                        "text-muted-foreground/70",
+                      line.right.type === "added" && "bg-green-500/10 text-green-400 font-medium",
+                      line.right.type === "removed" && "bg-transparent opacity-50",
+                      line.right.type === "unchanged" && "text-muted-foreground/70",
                     )}
                   >
                     <span className="inline-block w-4 mr-2 select-none opacity-30">

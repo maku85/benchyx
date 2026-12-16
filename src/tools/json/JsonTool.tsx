@@ -109,9 +109,7 @@ export function JsonTool() {
                   <span className="font-bold">Invalid JSON:</span> {error}
                 </div>
               ) : output ? (
-                <pre className="text-foreground whitespace-pre-wrap break-all">
-                  {output}
-                </pre>
+                <pre className="text-foreground whitespace-pre-wrap break-all">{output}</pre>
               ) : (
                 <div className="flex items-center justify-center h-full text-muted-foreground/30 italic transition-opacity duration-500">
                   Formatted output will appear here...

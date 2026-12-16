@@ -5,59 +5,7 @@ import { useMemo, useState } from "react";
 import { SplitPanel } from "@/components/SplitPanel";
 import { Toolbar } from "@/components/Toolbar";
 import { cn } from "@/lib/utils";
-
-/**
- * Heuristic to detect if a number is seconds or milliseconds.
- * Threshold: 30,000,000,000 (roughly Jan 1st, 2919 in seconds)
- */
-const SECONDS_THRESHOLD = 30000000000;
-
-function parseDate(input: string): Date | null {
-  const trimmed = input.trim();
-  if (!trimmed) return null;
-
-  // Try parsing as a number
-  if (/^\d+(\.\d+)?$/.test(trimmed)) {
-    const num = parseFloat(trimmed);
-    if (num < SECONDS_THRESHOLD) {
-      return new Date(num * 1000);
-    }
-    return new Date(num);
-  }
-
-  // Try parsing as a date string
-  const date = new Date(trimmed);
-  if (!Number.isNaN(date.getTime())) {
-    return date;
-  }
-
-  return null;
-}
-
-function getRelativeTime(date: Date): string {
-  const now = new Date();
-  const diff = date.getTime() - now.getTime();
-  const absDiff = Math.abs(diff);
-  const isFuture = diff > 0;
-
-  const seconds = Math.floor(absDiff / 1000);
-  if (seconds < 60) return isFuture ? "in a few seconds" : "a few seconds ago";
-
-  const minutes = Math.floor(seconds / 60);
-  if (minutes < 60) return isFuture ? `in ${minutes}m` : `${minutes}m ago`;
-
-  const hours = Math.floor(minutes / 60);
-  if (hours < 24) return isFuture ? `in ${hours}h` : `${hours}h ago`;
-
-  const days = Math.floor(hours / 24);
-  if (days < 30) return isFuture ? `in ${days}d` : `${days}d ago`;
-
-  const months = Math.floor(days / 30);
-  if (months < 12) return isFuture ? `in ${months}mo` : `${months}mo ago`;
-
-  const years = Math.floor(months / 12);
-  return isFuture ? `in ${years}y` : `${years}y ago`;
-}
+import { getRelativeTime, parseDate } from "./time";
 
 export function TimeTool() {
   const [input, setInput] = useState<string>("");
@@ -135,9 +83,7 @@ export function TimeTool() {
             <div className="flex-1 p-4 space-y-6 overflow-auto">
               {error ? (
                 <div className="text-destructive/80 bg-destructive/10 p-4 rounded border border-destructive/20 animate-in fade-in duration-200">
-                  <div className="font-bold text-[10px] uppercase mb-1">
-                    Error
-                  </div>
+                  <div className="font-bold text-[10px] uppercase mb-1">Error</div>
                   Invalid date format. Please check your input.
                 </div>
               ) : date ? (
@@ -196,9 +142,7 @@ export function TimeTool() {
               ) : (
                 <div className="flex flex-col items-center justify-center h-full text-muted-foreground/20 space-y-4 select-none">
                   <Globe className="w-12 h-12 stroke-[1px]" />
-                  <p className="italic text-sm">
-                    Enter a date to see conversions...
-                  </p>
+                  <p className="italic text-sm">Enter a date to see conversions...</p>
                 </div>
               )}
             </div>
@@ -223,9 +167,7 @@ function OutputItem({
       <span className="text-[9px] uppercase font-semibold text-muted-foreground/60 mb-1 leading-none">
         {label}
       </span>
-      <div className="font-mono text-sm text-foreground break-all pr-8 select-all">
-        {value}
-      </div>
+      <div className="font-mono text-sm text-foreground break-all pr-8 select-all">{value}</div>
       <button
         type="button"
         onClick={onCopy}

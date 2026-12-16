@@ -33,9 +33,7 @@ export function HashTool() {
     const data = new TextEncoder().encode(input);
 
     Promise.all(
-      ALGORITHMS.map(
-        async (algo) => [algo.id, await digestHex(algo.id, data)] as const,
-      ),
+      ALGORITHMS.map(async (algo) => [algo.id, await digestHex(algo.id, data)] as const),
     ).then((results) => {
       if (!cancelled) setHashes(Object.fromEntries(results));
     });
@@ -87,18 +85,14 @@ export function HashTool() {
                       key={algo.id}
                       label={algo.label}
                       value={hashes[algo.id] ?? "computing..."}
-                      onCopy={() =>
-                        hashes[algo.id] && handleCopy(hashes[algo.id])
-                      }
+                      onCopy={() => hashes[algo.id] && handleCopy(hashes[algo.id])}
                     />
                   ))}
                 </div>
               ) : (
                 <div className="flex flex-col items-center justify-center h-full text-muted-foreground/20 space-y-4 select-none">
                   <Binary className="w-12 h-12 stroke-[1px]" />
-                  <p className="italic text-sm">
-                    Enter text to generate hashes...
-                  </p>
+                  <p className="italic text-sm">Enter text to generate hashes...</p>
                 </div>
               )}
             </div>
@@ -123,9 +117,7 @@ function OutputItem({
       <span className="text-[9px] uppercase font-semibold text-muted-foreground/60 mb-1 leading-none">
         {label}
       </span>
-      <div className="font-mono text-sm text-foreground break-all pr-8 select-all">
-        {value}
-      </div>
+      <div className="font-mono text-sm text-foreground break-all pr-8 select-all">{value}</div>
       <button
         type="button"
         onClick={onCopy}
