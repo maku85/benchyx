@@ -18,18 +18,20 @@ Every tool runs entirely in your browser. Nothing you paste is sent anywhere: th
 
 ## Tools
 
-| Tool       | Description                                                                                                       |
-| ---------- | ----------------------------------------------------------------------------------------------------------------- |
-| **JSON**   | Format (pretty-print) or minify JSON with live validation                                                         |
-| **JWT**    | Decode JWT tokens — header, payload, signature, issued-at, not-before and expiry dates, and expired status        |
-| **Encode** | Base64 and URL encode/decode                                                                                      |
-| **Regex**  | Test regex patterns with live match highlighting and flags (g, i, m)                                              |
-| **Time**   | Convert Unix timestamps (seconds or milliseconds) and ISO 8601 strings, with relative time and a local/UTC toggle |
-| **Diff**   | Side-by-side line diff, with swap, "Format JSON" for both sides and copy as unified diff                          |
-| **UUID**   | Generate v4 UUIDs in bulk, with uppercase/no-dashes formatting                                                    |
-| **Hash**   | SHA-1, SHA-256, SHA-384 and SHA-512 digests via the Web Crypto API                                                |
-| **Color**  | Convert between HEX, RGB and HSL, with a native color picker and preview                                          |
-| **Base**   | Convert numbers between binary, octal, decimal and hexadecimal, with no size limit                                |
+Each tool has its own URL, so you can bookmark or share it.
+
+| Tool                                                     | Description                                                                                                       |
+| -------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| [**JSON**](https://maku85.github.io/benchyx/json/)       | Format (pretty-print) or minify JSON with live validation                                                         |
+| [**JWT**](https://maku85.github.io/benchyx/jwt/)         | Decode JWT tokens — header, payload, signature, issued-at, not-before and expiry dates, and expired status        |
+| [**Encode**](https://maku85.github.io/benchyx/encode/)   | Base64 and URL encode/decode                                                                                      |
+| [**Regex**](https://maku85.github.io/benchyx/regex/)     | Test regex patterns with live match highlighting and flags (g, i, m)                                              |
+| [**Time**](https://maku85.github.io/benchyx/time/)       | Convert Unix timestamps (seconds or milliseconds) and ISO 8601 strings, with relative time and a local/UTC toggle |
+| [**Diff**](https://maku85.github.io/benchyx/diff/)       | Side-by-side line diff, with swap, "Format JSON" for both sides and copy as unified diff                          |
+| [**UUID**](https://maku85.github.io/benchyx/uuid/)       | Generate v4 UUIDs in bulk, with uppercase/no-dashes formatting                                                    |
+| [**Hash**](https://maku85.github.io/benchyx/hash/)       | SHA-1, SHA-256, SHA-384 and SHA-512 digests via the Web Crypto API                                                |
+| [**Color**](https://maku85.github.io/benchyx/color/)     | Convert between HEX, RGB and HSL, with a native color picker and preview                                          |
+| [**Base**](https://maku85.github.io/benchyx/numberbase/) | Convert numbers between binary, octal, decimal and hexadecimal, with no size limit                                |
 
 ## Stack
 
@@ -66,11 +68,12 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ```
 src/
-├── app/          # Next.js App Router (layout, page, global styles)
+├── app/          # Next.js App Router: layout, home page, one page per tool ([tool]/page.tsx)
 ├── components/   # Shared UI (Sidebar, Toolbar, SplitPanel, Workspace)
 │   └── ui/       # shadcn/ui primitives (Button, ...)
 ├── tools/        # One directory per tool: the React component (<Name>Tool.tsx),
-│                 # its pure logic (<tool>.ts) and the logic's tests (<tool>.test.ts)
+│   │             # its pure logic (<tool>.ts) and the logic's tests (<tool>.test.ts)
+│   └── registry.ts  # Every tool's id (its URL), sidebar label, icon, page title and description
 └── lib/          # Utilities (cn helper)
 ```
 

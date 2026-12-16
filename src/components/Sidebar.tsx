@@ -1,44 +1,21 @@
 "use client";
 
-import {
-  ArrowLeftRight,
-  Binary,
-  Calculator,
-  Clock,
-  Fingerprint,
-  Hash,
-  Key,
-  Palette,
-  Regex,
-  SquareTerminal,
-  Terminal,
-  X,
-} from "lucide-react";
+import { Terminal, X } from "lucide-react";
+import Link from "next/link";
 import { useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { TOOLS } from "@/tools/registry";
 
 interface SidebarProps {
   activeTool: string;
-  onToolSelect: (toolId: string) => void;
+  /** Called when a tool link is followed, e.g. to close the mobile menu. */
+  onNavigate?: () => void;
   isOpen?: boolean;
   onClose?: () => void;
 }
 
-const tools = [
-  { id: "json", name: "JSON", icon: SquareTerminal },
-  { id: "jwt", name: "JWT", icon: Key },
-  { id: "encode", name: "Encode", icon: Hash },
-  { id: "regex", name: "Regex", icon: Regex },
-  { id: "time", name: "Time", icon: Clock },
-  { id: "diff", name: "Diff", icon: ArrowLeftRight },
-  { id: "uuid", name: "UUID", icon: Fingerprint },
-  { id: "hash", name: "Hash", icon: Binary },
-  { id: "color", name: "Color", icon: Palette },
-  { id: "numberbase", name: "Base", icon: Calculator },
-];
-
-export function Sidebar({ activeTool, onToolSelect, isOpen, onClose }: SidebarProps) {
+export function Sidebar({ activeTool, onNavigate, isOpen, onClose }: SidebarProps) {
   useEffect(() => {
     if (!isOpen) return;
     const onKeyDown = (e: KeyboardEvent) => {
@@ -89,16 +66,17 @@ export function Sidebar({ activeTool, onToolSelect, isOpen, onClose }: SidebarPr
         </div>
 
         <nav aria-label="Tools" className="flex-1 p-4 space-y-1">
-          {tools.map((tool) => {
+          {TOOLS.map((tool) => {
             const Icon = tool.icon;
             const isActive = activeTool === tool.id;
 
             return (
-              <button
-                type="button"
+              <Link
                 key={tool.id}
-                onClick={() => onToolSelect(tool.id)}
+                href={`/${tool.id}/`}
+                onClick={onNavigate}
                 aria-current={isActive ? "page" : undefined}
+                title={tool.title}
                 className={cn(
                   "w-full flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium transition-colors text-left",
                   isActive
@@ -108,7 +86,7 @@ export function Sidebar({ activeTool, onToolSelect, isOpen, onClose }: SidebarPr
               >
                 <Icon className="w-4 h-4" />
                 {tool.name}
-              </button>
+              </Link>
             );
           })}
         </nav>

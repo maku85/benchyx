@@ -1,7 +1,5 @@
 import type { MetadataRoute } from "next";
-
-const basePath = process.env.BASE_PATH ?? "";
-const siteUrl = `https://maku85.github.io${basePath}`;
+import { siteUrl } from "@/lib/site";
 
 export const dynamic = "force-static";
 

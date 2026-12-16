@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import { Geist_Mono, Inter } from "next/font/google";
 import "./globals.css";
+import { AppShell } from "@/components/AppShell";
+import { siteUrl } from "@/lib/site";
 import { cn } from "@/lib/utils";
+import { TOOLS } from "@/tools/registry";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 
@@ -9,9 +12,6 @@ const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
 });
-
-const basePath = process.env.BASE_PATH ?? "";
-const siteUrl = `https://maku85.github.io${basePath}`;
 
 const title = "Benchyx — Free Online Developer Tools (JSON, JWT, Regex, Diff, Base64)";
 const description =
@@ -77,14 +77,7 @@ const jsonLd = {
     price: "0",
     priceCurrency: "USD",
   },
-  featureList: [
-    "JSON formatter and validator",
-    "JWT decoder",
-    "Base64 and URL encoder/decoder",
-    "Regex tester",
-    "Unix timestamp converter",
-    "Text diff",
-  ],
+  featureList: TOOLS.map((tool) => tool.title),
 };
 
 export default function RootLayout({
@@ -106,7 +99,7 @@ export default function RootLayout({
             __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
           }}
         />
-        {children}
+        <AppShell>{children}</AppShell>
       </body>
     </html>
   );
