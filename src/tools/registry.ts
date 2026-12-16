@@ -75,7 +75,8 @@ export const TOOLS: ToolInfo[] = [
     name: "UUID",
     icon: Fingerprint,
     title: "UUID Generator",
-    description: "Generate random v4 UUIDs in bulk, uppercase or without dashes.",
+    description:
+      "Generate random v4 or time-ordered v7 UUIDs in bulk, uppercase or without dashes.",
   },
   {
     id: "hash",
