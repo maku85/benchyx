@@ -6,12 +6,20 @@ import { SplitPanel } from "@/components/SplitPanel";
 import { Toolbar } from "@/components/Toolbar";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { uuidV7Batch } from "./uuid";
 
 const MIN_COUNT = 1;
 const MAX_COUNT = 50;
 
+const VERSIONS = [
+  { value: "v4", label: "v4", hint: "Random" },
+  { value: "v7", label: "v7", hint: "Time-ordered: sorts by creation time" },
+] as const;
+type Version = (typeof VERSIONS)[number]["value"];
+
 export function UuidTool() {
   const [count, setCount] = useState(5);
+  const [version, setVersion] = useState<Version>("v4");
   const [uppercase, setUppercase] = useState(false);
   const [noHyphens, setNoHyphens] = useState(false);
   const [uuids, setUuids] = useState<string[]>([]);
@@ -22,7 +30,11 @@ export function UuidTool() {
   };
 
   const handleGenerate = () => {
-    setUuids(Array.from({ length: count }, () => crypto.randomUUID()));
+    setUuids(
+      version === "v7"
+        ? uuidV7Batch(count)
+        : Array.from({ length: count }, () => crypto.randomUUID()),
+    );
   };
 
   const handleCopy = (text: string) => {
@@ -85,6 +97,34 @@ export function UuidTool() {
               Options
             </div>
             <div className="flex-1 p-4 flex flex-col items-center justify-center gap-6">
+              <fieldset className="flex flex-col items-center gap-2">
+                <legend className="mb-2 text-[10px] uppercase font-bold tracking-widest text-muted-foreground/60">
+                  Version
+                </legend>
+                <div className="flex items-center p-0.5 bg-muted/30 rounded-md border border-border/50">
+                  {VERSIONS.map((v) => (
+                    <button
+                      type="button"
+                      key={v.value}
+                      onClick={() => setVersion(v.value)}
+                      aria-pressed={version === v.value}
+                      title={v.hint}
+                      className={cn(
+                        "px-3 py-1 text-xs font-mono font-medium rounded-sm transition-all",
+                        version === v.value
+                          ? "bg-background text-foreground shadow-sm ring-1 ring-border/20"
+                          : "text-muted-foreground hover:text-foreground hover:bg-background/20",
+                      )}
+                    >
+                      {v.label}
+                    </button>
+                  ))}
+                </div>
+                <span className="text-[11px] text-muted-foreground">
+                  {VERSIONS.find((v) => v.value === version)?.hint}
+                </span>
+              </fieldset>
+
               <label className="flex flex-col items-center gap-2">
                 <span className="text-[10px] uppercase font-bold tracking-widest text-muted-foreground/60">
                   Quantity
